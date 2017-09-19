@@ -1,3 +1,9 @@
+---
+title: "Geographic cleaning of occurrence data from errors common to biological databases"
+author: "Alex Zizka"
+date: "16 September 2017"
+output: html_document
+---
 
 ## Background
 Issues with data quality are a central issue hampering the use of publicly available species occurrence data in ecology and biogeography. Major problems are: data entry errors leading to erroneous occurrence records, imprecise geo-referencing mostly of pre-GPS records and missing metadata specifying data entry and coordinate precision. Manual data cleaning based on expert knowledge can mostly detect these issues, but is only applicable for small taxonomic or geographic scales and is difficult to reproduce. Automated clean procedures are more scalable alternative.
@@ -30,7 +36,7 @@ require(countrycode)
 # Solutions
 The following code is a suggestion for data cleaning and are by no means guaranteed to be exhaustive or a one-size-fits it all solution. The hope is that they will significantly improve the dataset compared to the raw data. *Remember:* What  is 'good data' depends completely on the type of downstream analyses and their spatial scale. The cleaning here might be a good starting point for continental scale macroecological analyses or ancestral area estimation in historical biogeography. For this exercise we will simply exclude potentially problematic records, but it is of course also possible to go back into GBIF and double check each record thoroughly.
 
-##1. Load the example data (we will use "lion_gbif.csv"), and visualize the coordinates on a map.
+## 1. Load the example data (we will use "lion_gbif.csv"), and visualize the coordinates on a map.
 
 GBIF provides a large amount of information for each record, leading to a huge data.frame with many columns. However some of this information is only available for few records, and thus for most analyses most of the columns can be dropped. Here, we will only retain information to identify the record and information that is important for cleaning up the data.
 
@@ -47,7 +53,7 @@ dat <- dat %>%
 ```
 
 
-2. Visualize the coordinates on a map
+## 2. Visualize the coordinates on a map
 Visualizing the data on a map can be extremely helpful to understand potential problems and to identify problematic records. 
 
 ```{r}
@@ -60,7 +66,7 @@ ggplot() +
 ```
 
 
-3. Clean the coordinates based on available meta-data
+## 3. Clean the coordinates based on available meta-data
 As you cans see there are a lot of unexpected occurrence locations, outside the current distribution range. We will find out the reasons for this in a minute. In this specific case we could relatively easily get rid of a large number of problematic records based on prior knowledge (lions should not occur outside Africa and India) but we usually do not have this kind of knowledge when dealing with larger datasets, so we will try to get rid of those records in different ways. GBIF data often contain a good number of meta-data that can help to locate problems. First we'll remove data without coordinates, coordinates with very low precision and the unsuitable data sources. WE will remove all records with a precision below 100km as this represent the grain size of many macro-ecological analyses, but the number is somewhat arbitrary and you best chose it based on your downstream analyses. We also exclude fossils as we are interested in recent distributions and records of unknown source, as we might deem them not reliable enough.
 
 ```{r}
@@ -121,7 +127,7 @@ ggplot() +
 
 ```
 
-4. Apply the automated cleaning as implemented in speciesgeocodeR
+## 4. Apply the automated cleaning as implemented in speciesgeocodeR
 As a first step we will run the automatic cleaning algorithm of speciesgeocodeR. The `CleanCoordinates` function implements a large set of automated cleaning steps to flag errors that are common to coordinates from biological collections, including among others: sea coordinates, zero coordinates, coordinate - country mismatches, coordinates assigned to country and province centroids, outlier coordinates and coordinates assigned to biodiversity institutions. You can switch on each test individually and provide custom gazetteers for each test. To use the country - coordinate mismatch test we need to convert the country from ISO2 to ISO3 format. 
 
 ```{r}
@@ -138,7 +144,7 @@ dat.cl <- dat.cl[flags$summary,]
 
 So we were able to additionally remove a substantial number of records with the automated cleaning. However, be aware that some potential problems remained, such as the records in Europe and northern North America, which most likely represent cultivated individuals we could not exclude automatically.
 
-5. Apply the automated dataset level cleaning as implemented in speciesgeocodeR
+## 5. Apply the automated dataset level cleaning as implemented in speciesgeocodeR
 Some problems, in particular certain kinds of imprecisions, cannot be identified on the record level. For instance, many records are based on gridded sampling schemes or atlas projects, but are not easily identifiable as such. To identify these kind of problems speciesgeocodeR includes also dataset level tests, which search for periodicity in the decimals of occurrence records, and can indicate, if a substantial portion of the coordinates in a dataset have been subject to rounding or are nodes of a raster scheme. You can run this test either on the entire dataset, or on individual contributing dataset, e.g. all records from one museum, using the `CleanCoordinatesDS` function. See [here](https://github.com/azizka/speciesgeocodeR/wiki/1.-Automated-Cleaning-of-Geographic-Data) for more details.
 ```{r}
 #For the total dataset
