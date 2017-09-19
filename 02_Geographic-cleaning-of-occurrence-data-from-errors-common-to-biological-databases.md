@@ -17,11 +17,11 @@ After this exercise you will be able to:
 ## Exercise
 In this exercise we will use the lion example data ("bombacoideae_occurrences_gbif.txt"), alternatively you can use your own data, or data obtained during the first exercise. You can find potentially useful R functions for each question in the brackets. Get help for all functions with ?FUNCTIONNAME. If you have no experience with R, but want to get familiar with the cleaning functions of speciesgeocodeR, please check out the graphical-user-interface app at https://azizka.shinyapps.io/CoordinateCleaner/. You can also find more tutorials at the [speciesgeocodeR wiki](https://github.com/azizka/speciesgeocodeR/wiki).
 
-1. Load the example data (we will use "lion_gbif.csv"), and limit the data to columns with potentially useful information (`read_csv`, `names`, `select`).
+1. Load the example data (we will use "bombacoideae_occurrences_gbif.csv"), and limit the data to columns with potentially useful information (`read_csv`, `names`, `select`).
 2. Visualize the coordinates on a map (`borders`, `ggplot`, `geom_point`).
-3. Clean the coordinates based on available meta-data. A good starting point is to plot continuous variables as histogram and look at the values for discrete variables. Remove unsuitable records and plot again. (`table`, `filter`)
-4. Apply the automated cleaning as implemented in speciesgeocodeR, to remove problematic records.
-5. Apply the automated dataset level cleaning as implemented in speciesgeocodeR to see if there are potential problems with coordinate precision. Try this on the Bombacoideae example data as well (bombacoideae_gbif_occurrences.csv).
+3. Clean the coordinates based on available meta-data. A good starting point is to plot continuous variables as histogram and look at the values for discrete variables. Remove unsuitable records and plot again (`table`, `filter`).
+4. Apply the automated cleaning as implemented in speciesgeocodeR, to remove problematic records (`CleanCoordinates`, `plot`).
+5. Apply the automated dataset level cleaning as implemented in speciesgeocodeR to see if there are potential problems with coordinate precision (`CleanCoordinatesDS`). 
 
 
 ## Library setup
@@ -36,7 +36,7 @@ require(countrycode)
 # Solutions
 The following code is a suggestion for data cleaning and are by no means guaranteed to be exhaustive or a one-size-fits it all solution. The hope is that they will significantly improve the dataset compared to the raw data. *Remember:* What  is 'good data' depends completely on the type of downstream analyses and their spatial scale. The cleaning here might be a good starting point for continental scale macroecological analyses or ancestral area estimation in historical biogeography. For this exercise we will simply exclude potentially problematic records, but it is of course also possible to go back into GBIF and double check each record thoroughly.
 
-## 1. Load the example data (we will use "lion_gbif.csv"), and visualize the coordinates on a map.
+## 1. Load the example data, and visualize the coordinates on a map.
 
 GBIF provides a large amount of information for each record, leading to a huge data.frame with many columns. However some of this information is only available for few records, and thus for most analyses most of the columns can be dropped. Here, we will only retain information to identify the record and information that is important for cleaning up the data.
 
