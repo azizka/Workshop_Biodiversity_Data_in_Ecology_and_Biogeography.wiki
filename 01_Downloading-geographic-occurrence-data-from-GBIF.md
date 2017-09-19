@@ -1,10 +1,3 @@
----
-title: "Downloading geographic occurrence data from GBIF"
-author: "Alex Zizka"
-date: "16 September 2017"
-output: html_document
----
-
 ## Background
 The public availability of species distribution data has increased substantially in the last 10 years: occurrence information, mostly in the form of geographic coordinate records for species across the tree of life, representing hundreds of years of biological collection effort are now available. The global Biodiversity Information Facility (www.gbif.org) is one of the largest data providers, hosting more than 830 million records (Sept 2017) from a large variety of sources.
 
