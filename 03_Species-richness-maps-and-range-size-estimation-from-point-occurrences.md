@@ -71,7 +71,7 @@ You can now easily see that there seems to be a problem with occurrences assigne
 ```{r}
 bomb.cl <- read_csv("Example_data/bombacoideae_occurrences_gbif_clean.csv")
 
-#occurrence number
+#calculate species number
 spnum <- RichnessGrid(bomb.cl, res = 1, type = 'spnum')%>% #change type to "abu" for the number of occurrences
   rasterToPoints()%>%
   as_data_frame()
