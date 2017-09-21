@@ -36,10 +36,6 @@ wwf <- readOGR(dsn = "Example_data", layer = "wwf_biomes_simplified")
 bomb <- read_csv("Example_data/bombacoideae_occurrences_gbif_clean.csv")%>%
   as.data.frame()
 
-tt <- speciesgeocodeR:::.ReadPoints(bomb, wwf)
-
-tt <- speciesgeocodeR:::.SpGeoCodH(tt, areanames = "biomenames")
-
 #alternative: download the original bioregions
 # wd <- getwd()
 # wwf <- WWFload(wd) # this will download the wwf ecoregions in the working directory
@@ -86,11 +82,7 @@ WriteOut(outp, type = "stats")
 
 #summary graphs as pdf
 WriteOut(outp, type = "graphs")
-
-
-
 ```
-
 
 ## 4. Write the area classification the working directory, in a format suitable for downstream analyses
 
