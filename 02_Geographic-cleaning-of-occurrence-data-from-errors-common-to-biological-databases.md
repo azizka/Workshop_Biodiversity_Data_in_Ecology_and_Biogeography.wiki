@@ -1,10 +1,3 @@
----
-title: "Geographic cleaning of occurrence data from errors common to biological databases"
-author: "Alex Zizka"
-date: "16 September 2017"
-output: html_document
----
-
 ## Background
 Issues with data quality are a central issue hampering the use of publicly available species occurrence data in ecology and biogeography. Major problems are: data entry errors leading to erroneous occurrence records, imprecise geo-referencing mostly of pre-GPS records and missing metadata specifying data entry and coordinate precision. Manual data cleaning based on expert knowledge can mostly detect these issues, but is only applicable for small taxonomic or geographic scales and is difficult to reproduce. Automated clean procedures are more scalable alternative.
 
