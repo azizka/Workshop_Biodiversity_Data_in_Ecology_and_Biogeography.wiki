@@ -127,7 +127,7 @@ dummy.ras <- RAS
 #reproject range polygons
 rang.pol.behr <- spTransform(rang.pol, behr)
 
-#reate richness map
+#create richness map
 rang.r <- RangeRichness(rang.pol.behr, ras = dummy.ras)%>%
   rasterToPoints()%>%
   as_data_frame()%>%
